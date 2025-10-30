@@ -3,122 +3,414 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>History by Khadija | Mystery of the Pyramids</title>
+  <title>History by Khadija — The Mystery of the Pyramids</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      margin: 0;
-      font-family: "Georgia", serif;
-      background-color: #f7f1e3;
-      color: #3b2a1a;
-      line-height: 1.7;
+    /* --- Basic theme & layout --- */
+    :root{
+      --cream: #f7f1e3;
+      --paper: #fffaf3;
+      --accent: #805021;
+      --accent-dark: #5a3a20;
+      --muted: #6b5a4a;
+      --box: #f5eddc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Source Sans 3", system-ui, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--cream), #fbf6ef);
+      color: #2d1f14;
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+      padding:20px;
     }
 
-    header {
-      background-color: #c9a66b;
-      color: white;
-      text-align: center;
-      padding: 40px 15px;
+    .site {
+      max-width:1100px;
+      margin:18px auto;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 2rem;
+    header{
+      background: linear-gradient(90deg, #cfa568, #b88745);
+      color: #fffaf3;
+      padding:36px 20px;
+      border-radius:12px;
+      border: 1px solid rgba(120,80,40,0.12);
+      text-align:center;
+      box-shadow:0 6px 18px rgba(40,25,12,0.08);
+      font-family: "Playfair Display", serif;
+    }
+    header h1{margin:0;font-size:2.4rem;letter-spacing:0.6px}
+    header p{margin:8px 0 0;font-style:italic;font-weight:500;color:rgba(255,250,245,0.95)}
+
+    /* Navigation */
+    nav { display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+    nav a{
+      text-decoration:none;
+      background:var(--paper);
+      color:var(--accent-dark);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow:0 2px 6px rgba(30,20,10,0.05);
     }
 
-    header p {
-      margin-top: 6px;
-      font-style: italic;
+    /* Content columns */
+    .content {
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:22px;
+      margin-top:22px;
     }
 
     main {
-      max-width: 800px;
-      margin: 30px auto;
-      background-color: #fffaf3;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      background:var(--paper);
+      padding:28px;
+      border-radius:10px;
+      box-shadow:0 8px 26px rgba(27,18,11,0.06);
+      border:1px solid rgba(120,80,40,0.06);
     }
 
-    h2 {
-      color: #704214;
-      border-bottom: 2px solid #c9a66b;
-      display: inline-block;
-      padding-bottom: 4px;
+    aside {
+      position:relative;
+      top:0;
     }
 
-    img {
-      width: 100%;
-      border-radius: 10px;
-      margin: 15px 0;
+    /* Article sections */
+    section { margin-bottom:26px; }
+    section h2{
+      font-family: "Playfair Display", serif;
+      color:var(--accent-dark);
+      margin:0 0 12px;
+      font-size:1.3rem;
+    }
+    section p{ margin:10px 0; color:var(--muted); font-size:1rem }
+
+    /* Image styling */
+    .hero-img, .photo {
+      width:100%;
+      border-radius:10px;
+      display:block;
+      margin:14px 0;
+      box-shadow:0 6px 18px rgba(20,12,6,0.08);
     }
 
-    .fact-box {
-      background-color: #f5eddc;
-      border-left: 5px solid #a77b34;
-      padding: 12px 15px;
-      border-radius: 8px;
-      margin-top: 20px;
+    /* Side boxes inside main text (inline boxes) */
+    .inline-box {
+      background:var(--box);
+      border-left:5px solid var(--accent);
+      padding:12px 14px;
+      margin:14px 0;
+      border-radius:8px;
+      color:var(--accent-dark);
+    }
+    .inline-box strong{display:block;margin-bottom:6px;font-family:"Playfair Display", serif}
+
+    /* Aside (right column) with multiple small boxes */
+    aside .card {
+      background:var(--paper);
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(120,80,40,0.06);
+      box-shadow:0 6px 18px rgba(18,12,6,0.04);
+      margin-bottom:16px;
+    }
+    aside img { width:100%; border-radius:8px; display:block; margin-bottom:10px; }
+
+    /* Did you know / fact small */
+    .small-fact { background:#fff7e6; padding:10px; border-radius:8px; border-left:4px solid #cfa568; color:#53331a; font-weight:600; margin:10px 0 }
+
+    footer{
+      text-align:center;
+      margin-top:18px;
+      padding:14px;
+      color:var(--muted);
+      font-size:0.95rem;
     }
 
-    footer {
-      text-align: center;
-      background-color: #e5d3b3;
-      color: #3b2a1a;
-      padding: 15px;
-      margin-top: 30px;
-      font-size: 0.9rem;
+    /* Mobile */
+    @media(max-width:980px){
+      .content{ grid-template-columns: 1fr; }
+      aside{ order:2 }
+      main{ order:1 }
     }
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>History by Khadija</h1>
-    <p>The Mystery of the Pyramids</p>
-  </header>
+  <div class="site">
+    <header>
+      <h1>History by Khadija</h1>
+      <p>The Mystery of the Pyramids — stories, facts, and discoveries in simple words</p>
 
-  <main>
-    <h2>🏺 The Great Pyramids</h2>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Kheops-Pyramid.jpg" alt="Pyramid of Giza">
+      <nav aria-label="Main navigation">
+        <a href="#intro">Intro</a>
+        <a href="#pyramids">Pyramids</a>
+        <a href="#construction">Construction</a>
+        <a href="#pharaohs">Pharaohs</a>
+        <a href="#mummification">Mummification</a>
+        <a href="#astronomy">Astronomy</a>
+        <a href="#discoveries">Discoveries</a>
+        <a href="#legacy">Legacy</a>
+      </nav>
+    </header>
 
-    <p>
-      The Great Pyramids of Egypt are one of the oldest and most amazing buildings in the world. 
-      They were made more than 4,000 years ago in Giza, near Cairo, as tombs for Egyptian kings called Pharaohs.
-    </p>
+    <div class="content">
+      <!-- MAIN COLUMN -->
+      <main role="main">
+        <!-- INTRO -->
+        <section id="intro" aria-labelledby="intro-heading">
+          <h2 id="intro-heading">Welcome — Why the Pyramids Matter</h2>
+          <img class="hero-img" src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Kheops-Pyramid.jpg" alt="Great Pyramid of Giza">
+          <p>
+            The pyramids of Egypt are more than old stones. They are powerful stories carved in rock. 
+            For thousands of years people have wondered: who built them, how did they do it, and why were they so important?
+          </p>
+          <p>
+            On this page you will read short, clear, and curious stories about the pyramids and their world: the rulers, the builders,
+            the careful care of the dead, and the surprising science that links the pyramids to the sky.
+          </p>
+          <p>
+            Each section below explains one idea. Read slowly — imagine deserts, long lines of workers, and the sun glinting off polished stone.
+            History is a story we piece together from old things people left behind.
+          </p>
+          <p>
+            If you like a short surprising fact, watch for the little boxes — they show quick facts and curious ideas you can share with friends.
+          </p>
+        </section>
 
-    <h2>📜 How Were They Built?</h2>
-    <p>
-      The pyramids were not built by slaves. They were made by workers who were strong, skilled, and respected. 
-      They used simple tools and ramps to lift huge stones, some weighing many tons!
-    </p>
+        <!-- PYRAMIDS -->
+        <section id="pyramids" aria-labelledby="pyramids-heading">
+          <h2 id="pyramids-heading">The Great Pyramids — What They Are</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Giza_Plateau_from_Cairo.jpg" alt="Panorama of the Giza pyramids">
+          <p>
+            The Great Pyramids are huge stone tombs built near the city of Cairo more than four thousand years ago. 
+            Each pyramid was built for a powerful ruler called a pharaoh. The largest, made for Pharaoh Khufu, held his body and things he would need in the afterlife.
+          </p>
+          <p>
+            The pyramids have exact shapes and smooth faces (long ago they were even polished). Their sides point to the four directions — north, south, east, and west — with amazing accuracy.
+            People long ago believed a pharaoh's spirit needed a strong home after death, and pyramids were that home.
+          </p>
+          <p>
+            Looking at a pyramid today, you feel the effort and the planning. Each stone is heavy, and builders had to move thousands of them to make the shape.
+            The result is a simple, strong form that has lasted for thousands of years — a true sign of careful work and shared purpose.
+          </p>
+          <p>
+            The pyramids are also symbols. They show how a culture honors its leaders and remembers the dead. They teach us that the ancient Egyptians were creative engineers and careful thinkers.
+          </p>
 
-    <h2>🔍 The Big Mystery</h2>
-    <p>
-      No one knows exactly how the Egyptians built such perfect pyramids without modern machines. 
-      The Great Pyramid is almost perfectly aligned with the stars. It’s one of the biggest mysteries in history.
-    </p>
+          <div class="inline-box" aria-hidden="true">
+            <strong>🕵️‍♀️ Did You Know?</strong>
+            The Great Pyramid of Khufu was the tallest building in the world for nearly 3,800 years. It originally reached about 146 meters high.
+          </div>
+        </section>
 
-    <div class="fact-box">
-      <strong>🕵️‍♀️ Did You Know?</strong>
-      <p>
-        The Great Pyramid was once shiny white! It was covered in smooth limestone that reflected sunlight. 
-        It looked like a bright golden mirror under the sun.
-      </p>
+        <!-- CONSTRUCTION -->
+        <section id="construction" aria-labelledby="construction-heading">
+          <h2 id="construction-heading">How Were the Pyramids Built?</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/4/45/Ancient_Egyptian_workers.jpg" alt="Ancient Egyptian workers painting (illustration)">
+          <p>
+            Many early stories said slaves built the pyramids, but careful study shows a different, more respectful story. 
+            The builders were skilled laborers who worked in teams. They had food, tools, and places to live near the building sites.
+          </p>
+          <p>
+            Stones were cut from quarries and moved to the site. The largest stones weigh several tons. To move them, the builders used sleds, ropes, and possibly wet sand to reduce friction.
+            Archaeologists also found traces of ramps that the workers might have used to raise stones up higher.
+          </p>
+          <p>
+            Simple tools like copper chisels, wooden sleds, ropes, and measurements helped them place each block carefully. The work took years and many hands, but it was organized like a large project today.
+          </p>
+          <p>
+            There are several theories about exactly how the blocks were lifted and placed. Each idea helps us imagine the clever ways ancient people solved large problems without machines.
+          </p>
+
+          <div class="inline-box">
+            <strong>🌟 Amazing Fact</strong>
+            Recent studies show the workers who built the pyramids were fed better than many ordinary people. They were respected craftspeople.
+          </div>
+        </section>
+
+        <!-- PHARAOHS -->
+        <section id="pharaohs" aria-labelledby="pharaohs-heading">
+          <h2 id="pharaohs-heading">Pharaohs — Kings, Gods, and Builders</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Khufu_Statue-face.jpg" alt="Ancient statue face (example of Egyptian sculpture)">
+          <p>
+            Pharaohs were not simple kings. Ancient Egyptians believed pharaohs were linked with gods. The rulers controlled land, grain, and large projects like tombs and temples.
+            A pyramid for a pharaoh was both a tomb and a statement — showing power, faith, and stability.
+          </p>
+          <p>
+            Building a pyramid was an act of religion and care. Offerings and rituals were done so the pharaoh could continue to a happy life after death. People placed goods inside the tomb, like pottery, food, and tools.
+          </p>
+          <p>
+            The pyramid shape itself was part of the belief: it linked the earth to the sky. Some people think the pyramid's slope represented rays of sunlight — a way for the soul to climb towards the heavens.
+          </p>
+          <p>
+            Studying pharaohs helps us understand how people in the past lived, what they valued, and how leaders guided vast communities to great achievements.
+          </p>
+
+          <div class="inline-box">
+            <strong>💡 Fun Thought</strong>
+            Making a pyramid took planning like a city project. Imagine thousands of people working together, each with an important job.
+          </div>
+        </section>
+
+        <!-- MUMMIFICATION -->
+        <section id="mummification" aria-labelledby="mummification-heading">
+          <h2 id="mummification-heading">Mummification — Care for the Dead</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/3/30/Egyptian_mummy_cased_in_a_coffin.jpg" alt="Egyptian mummy in a coffin (museum example)">
+          <p>
+            Mummification was the process used to keep a body safe for the afterlife. Ancient Egyptians believed the soul needed its body to live on after death.
+            So priests removed organs, dried the body, and wrapped it in linen with care and ritual.
+          </p>
+          <p>
+            The heart was often left inside because it was believed to be the seat of feeling and thought. Other organs were stored in special jars or treated separately.
+            Natural salts called natron were used to dry the body. This process could take many days.
+          </p>
+          <p>
+            Mummification was also about respect. The wrapping, the spells, the burial goods — these all showed care and hope for life after death. Tombs and pyramids kept these gifts safe.
+          </p>
+          <p>
+            Today, preserved mummies and tomb paintings help scholars learn about daily life, clothing, medicine, and beliefs from long ago.
+          </p>
+
+          <div class="inline-box">
+            <strong>🕯️ Did You Know?</strong>
+            Ancient Egyptian embalmers used special oils and resins. These smells were part of the ceremony and helped in preserving the body.
+          </div>
+        </section>
+
+        <!-- ASTRONOMY -->
+        <section id="astronomy" aria-labelledby="astronomy-heading">
+          <h2 id="astronomy-heading">Stars and Stones — Pyramid Alignment</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Pyramids_Giza_Silhouette.jpg" alt="Pyramids at sunset silhouette">
+          <p>
+            One of the most curious facts is how well the pyramids line up with the sky. The sides and the layout of the Giza plateau show careful measurement and knowledge of directions.
+            The builders knew how to find true north and used the stars as guides.
+          </p>
+          <p>
+            Some researchers see links between the pyramid positions and the stars of Orion's Belt. This idea suggests the layout was a map to the sky or a reflection of the heavens on earth.
+            Whether all parts of this theory are true is still a question — but it shows how closely ancient people watched the sky.
+          </p>
+          <p>
+            Knowing where the sun and stars rise and set was useful: it helped plan the building seasons and important festivals. The sky was a calendar and a map for ancient lives.
+          </p>
+          <p>
+            Thinking about pyramids and stars invites wonder: how did people with simple tools make such precise plans? The stars still help us imagine their deep curiosity and careful work.
+          </p>
+
+          <div class="inline-box">
+            <strong>🌠 Amazing Fact</strong>
+            The sides of the Great Pyramid are aligned to true north with only a tiny fraction of a degree of error — impressive for its time.
+          </div>
+        </section>
+
+        <!-- DISCOVERIES -->
+        <section id="discoveries" aria-labelledby="discoveries-heading">
+          <h2 id="discoveries-heading">Archaeology — What We Keep Finding</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/4/41/Valley_Temple_of_Khafre_at_Giza.jpg" alt="Valley temple near pyramid (example)">
+          <p>
+            Archaeology is the story of discovery. In the modern era, explorers and scientists uncovered tombs, tools, boats, and homes near the pyramids.
+            These finds show daily life, not just grand monuments. Pottery, bakeries, and worker villages teach us how people lived and ate.
+          </p>
+          <p>
+            New techniques — like satellite imagery, 3D scanning, and non-invasive sensors — let researchers see hidden chambers or study structures without digging them apart.
+            Each discovery adds a small piece to the puzzle of how the pyramids were built and used.
+          </p>
+          <p>
+            Sometimes a new find changes a story: a text here, a tool there, or bones that show how people worked and traveled. That is the exciting part of archaeology — the past keeps speaking to us.
+          </p>
+          <p>
+            Today many countries work together to protect and study these sites. Museums and parks help the public learn and remember why these places matter.
+          </p>
+
+          <div class="inline-box">
+            <strong>🔎 Quick Note</strong>
+            Archaeologists found remains of the workers' village near Giza — proof of organized, skilled labor rather than mass slavery.
+          </div>
+        </section>
+
+        <!-- LEGACY -->
+        <section id="legacy" aria-labelledby="legacy-heading">
+          <h2 id="legacy-heading">Why the Pyramids Still Speak to Us</h2>
+          <img class="photo" src="https://upload.wikimedia.org/wikipedia/commons/1/19/Giza_Pyramids_in_motion_blur.jpg" alt="Pyramids with visitors (example)">
+          <p>
+            The pyramids survive as lessons in planning, belief, and human care. They remind us people long ago thought deeply about life and death, order and memory.
+            When we stand near stones that are thousands of years old, we feel a connection across time.
+          </p>
+          <p>
+            They also teach a softer lesson: that great things are possible when people work together, share skills, and plan for the future. The pyramids are not just monuments — they are the result of community.
+          </p>
+          <p>
+            For students and curious minds, the pyramids invite questions: What else can we learn? What tools will future people use to learn from our time?
+            History is not finished — every generation adds new stories and new ways to study the old ones.
+          </p>
+          <p>
+            If you love one short fact, remember this: the pyramids are both a mystery and a proof — proof that careful work and careful thought can echo for thousands of years.
+          </p>
+
+          <div class="inline-box">
+            <strong>✨ Final Thought</strong>
+            A small surprising question—if you could travel back in time for one day, what would you ask a pyramid builder?
+          </div>
+        </section>
+      </main>
+
+      <!-- ASIDE / RIGHT COLUMN -->
+      <aside aria-label="Side notes and photos">
+        <!-- Photo + small caption boxes (8 images total across cards) -->
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Khafre%27s_smaller_pyramid_and_valley_temple.jpg" alt="Pyramid and temple">
+          <div class="small-fact">📷 Giza Plateau view — the three main pyramids stand together.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Ancient_Egyptian_boat_model_at_Giza.jpg" alt="Ancient Egyptian boat model">
+          <div class="small-fact">⛵ Boats were often buried near pyramids to carry the pharaoh in the afterlife.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Khafre_sphinx.jpg" alt="Sphinx near the pyramids">
+          <div class="small-fact">🗿 The Sphinx watches the plateau — a guardian figure carved from rock.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Egyptian_mastaba_tomb_closeup.jpg" alt="Tomb wall close-up">
+          <div class="small-fact">🧱 Nearby tombs and homes show the builders' everyday life and crafts.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Mummified_cat_in_coffin.jpg" alt="Mummified animal example">
+          <div class="small-fact">🐾 Egyptians also mummified animals as offerings or companions in the afterlife.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Ancient_Egyptian_relief_scribes.jpg" alt="Ancient relief of scribes">
+          <div class="small-fact">✍️ Scribes recorded events — their writings help us understand ancient life.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Cartouche_of_Ramses_II.jpg" alt="Cartouche of Ramses II">
+          <div class="small-fact">🔤 Names carved in stone tell us who the rulers were and what they did.</div>
+        </div>
+
+        <div class="card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Interior_Sarcophagus.jpg" alt="Sarcophagus interior example">
+          <div class="small-fact">🪦 Many sarcophagi were richly decorated to honor the dead and guide them on their journey.</div>
+        </div>
+      </aside>
     </div>
 
-    <h2>💫 Why They Matter</h2>
-    <p>
-      The pyramids remind us how smart and hardworking the ancient Egyptians were. 
-      They built something so strong that it still stands after thousands of years!
-    </p>
-  </main>
-
-  <footer>
-    © <span id="year"></span> History by Khadija — The Mystery of the Pyramids
-  </footer>
+    <footer>
+      © <span id="year"></span> History by Khadija — The Mystery of the Pyramids · Simple facts, big wonder.
+    </footer>
+  </div>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // fill the year
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
